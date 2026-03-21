@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>ai.openclaw.googleproxy</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/env</string>
+		<string>HTTP_PROXY=http://127.0.0.1:7897</string>
+		<string>HTTPS_PROXY=http://127.0.0.1:7897</string>
+		<string>ALL_PROXY=socks5://127.0.0.1:7897</string>
+		<string>NO_PROXY=127.0.0.1,localhost,::1</string>
+		<string>http_proxy=http://127.0.0.1:7897</string>
+		<string>https_proxy=http://127.0.0.1:7897</string>
+		<string>all_proxy=socks5://127.0.0.1:7897</string>
+		<string>no_proxy=127.0.0.1,localhost,::1</string>
+		<string>GOOGLE_API_KEYS=AIzaSyCOokZgygV0Gz6M0ONLjtD8x6mKcHGUNlc,AIzaSyCJ2U5Ayj_bhnGwn8HAXFlGNBsJYJB1KWo</string>
+		<string>GOOGLE_PROXY_LOG=/Users/ka/Library/Logs/OpenClaw/google-openai-proxy.log</string>
+		<string>GOOGLE_PROXY_TIMEOUT=45</string>
+		<string>python3</string>
+		<string>/Users/ka/.openclaw-local/bin/google-openai-proxy.py</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/ka/Library/Logs/OpenClaw/googleproxy.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/ka/Library/Logs/OpenClaw/googleproxy.out.log</string>
+</dict>
+</plist>

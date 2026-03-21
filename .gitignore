@@ -1,0 +1,22 @@
+# runtime junk
+*.db
+*.db-*
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp3
+*.wav
+*.flac
+*.bak
+*.bak.*
+.DS_Store
+node_modules/
+.venv/
+.venvs/
+.cache/
+tmp/
+logs/
+credentials/
+.secrets/
+auth*.json

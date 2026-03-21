@@ -1,0 +1,459 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.13",
+    "lastTouchedAt": "2026-03-20T16:33:37.022Z"
+  },
+  "env": {
+    "vars": {
+      "CAMOFOX_API_KEY": "REDACTED",
+      "MINIMAX_API_KEY": "REDACTED"
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-10T14:44:15.134Z",
+    "lastRunVersion": "2026.3.8",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "auth": "REDACTED",
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "edgefn": {
+        "baseUrl": "https://api.edgefn.net/v1",
+        "apiKey": "REDACTED",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "KAT-Coder-Pro-V1",
+            "name": "EdgeFn KAT Coder Pro V1",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": "REDACTED"
+          },
+          {
+            "id": "Kimi-K2-Instruct",
+            "name": "EdgeFn Kimi K2 Instruct",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": "REDACTED"
+          }
+        ]
+      },
+      "gapi": {
+        "baseUrl": "http://127.0.0.1:18081/v1beta/openai",
+        "apiKey": "REDACTED",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gemini-3-flash-preview",
+            "name": "Gemini 3 Flash",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1048576,
+            "maxTokens": "REDACTED"
+          },
+          {
+            "id": "gemini-3.1-pro-preview",
+            "name": "Gemini 3.1 Pro",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1048576,
+            "maxTokens": "REDACTED"
+          },
+          {
+            "id": "gemini-2.5-flash",
+            "name": "Gemini 2.5 Flash",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1048576,
+            "maxTokens": "REDACTED"
+          }
+        ]
+      },
+      "baseten": {
+        "baseUrl": "https://inference.baseten.co/v1",
+        "apiKey": "REDACTED",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "nvidia/Nemotron-120B-A12B",
+            "name": "Baseten Nemotron 120B",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": "REDACTED"
+          }
+        ]
+      },
+      "minimax-openai": {
+        "baseUrl": "https://api.minimaxi.com/v1",
+        "apiKey": "REDACTED",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax M2.5 (CN OpenAI)",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 204800,
+            "maxTokens": "REDACTED"
+          },
+          {
+            "id": "MiniMax-M2.7",
+            "name": "MiniMax M2.7 (CN OpenAI)",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 248000,
+            "maxTokens": "REDACTED"
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openai-codex/gpt-5.4",
+        "fallbacks": [
+          "gapi/gemini-3-flash-preview",
+          "gapi/gemini-2.5-flash"
+        ]
+      },
+      "models": {
+        "openai-codex/gpt-5.3-codex": {},
+        "openai-codex/gpt-5.4": {},
+        "edgefn/KAT-Coder-Pro-V1": {},
+        "minimax-openai/MiniMax-M2.5": {
+          "alias": "minimax-cn-openai",
+          "streaming": true
+        },
+        "minimax-openai/MiniMax-M2.7": {
+          "alias": "minimax-2.7",
+          "streaming": true
+        },
+        "baseten/nvidia/Nemotron-120B-A12B": {
+          "alias": "nemotron-baseten",
+          "streaming": true
+        },
+        "gapi/gemini-3-flash-preview": {
+          "alias": "gemini-3-flash",
+          "streaming": true
+        },
+        "gapi/gemini-3.1-pro-preview": {
+          "alias": "gemini-3.1-pro",
+          "streaming": true
+        },
+        "gapi/gemini-2.5-flash": {
+          "alias": "gemini-2.5-flash",
+          "streaming": true
+        }
+      },
+      "workspace": "/Users/ka/.openclaw/workspace",
+      "userTimezone": "Asia/Shanghai",
+      "envelopeTimezone": "Asia/Shanghai",
+      "memorySearch": {
+        "enabled": true,
+        "fallback": "none",
+        "chunking": {
+          "tokens": "REDACTED",
+          "overlap": 60
+        },
+        "sync": {
+          "onSessionStart": true,
+          "onSearch": true,
+          "watch": true,
+          "watchDebounceMs": 1500,
+          "intervalMinutes": 5
+        },
+        "query": {
+          "maxResults": 10,
+          "minScore": 0.15,
+          "hybrid": {
+            "enabled": true,
+            "vectorWeight": 0.75,
+            "textWeight": 0.25,
+            "candidateMultiplier": 8
+          }
+        }
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "memoryFlush": {
+          "prompt": "将对话内容整理为结构化日志，写入 memory/YYYY-MM-DD.md。\\\\n\\\\n格式要求：\\\\n1. 文件第一行必须是 <!-- tags: 关键词1, 关键词2, ... --> 标签行（中英文关键词都要）\\\\n2. 中文关键词之间加空格分隔，例如：\"老婆 怀孕\" 而非 \"老婆怀孕\"，\"服务器 部署\" 而非 \"服务器部署\"\\\\n3. 只保留有价值的信息：完成了什么、关键发现、踩坑记录、配置变更\\\\n4. 删除：闲聊、重复尝试过程、调试中间步骤、大段代码\\\\n5. 每个section用 ## 标题，已完成事项用 - [x] 标记\\\\n6. 控制在 5KB 以内\\\\n7. 如果涉及新项目，在末尾加 ## PROJECT_INDEX 待更新 提醒"
+        }
+      },
+      "maxConcurrent": 2,
+      "subagents": {
+        "maxConcurrent": 2
+      },
+      "sandbox": {
+        "mode": "off"
+      }
+    }
+  },
+  "tools": {
+    "profile": "full",
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "brave",
+        "apiKey": "REDACTED"
+      }
+    },
+    "elevated": {
+      "enabled": true,
+      "allowFrom": {
+        "discord": [
+          "911109895212892221"
+        ]
+      }
+    },
+    "exec": {
+      "security": "full",
+      "ask": "always"
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions",
+    "tts": {
+      "provider": "edge",
+      "edge": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "lang": "zh-CN",
+        "outputFormat": "audio-24khz-48kbitrate-mono-mp3"
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw",
+    "allowFrom": {
+      "discord": [
+        "911109895212892221",
+        "discord:911109895212892221"
+      ]
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "channels": {
+    "discord": {
+      "capabilities": [
+        "inlineButtons"
+      ],
+      "enabled": true,
+      "token": "REDACTED",
+      "allowBots": true,
+      "groupPolicy": "allowlist",
+      "streaming": "partial",
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "911109895212892221"
+      ],
+      "dm": {
+        "enabled": true
+      },
+      "guilds": {
+        "*": {
+          "requireMention": true
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18801,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": "REDACTED",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "plugins": {
+    "allow": [
+      "discord",
+      "camofox-browser",
+      "copilot-proxy",
+      "memory-core",
+      "openclaw-mem0"
+    ],
+    "slots": {
+      "memory": "openclaw-mem0"
+    },
+    "entries": {
+      "discord": {
+        "enabled": true
+      },
+      "camofox-browser": {
+        "enabled": true
+      },
+      "copilot-proxy": {
+        "enabled": true
+      },
+      "memory-core": {
+        "enabled": false
+      },
+      "openclaw-mem0": {
+        "enabled": true,
+        "config": {
+          "mode": "open-source",
+          "userId": "ka",
+          "autoRecall": false,
+          "autoCapture": false,
+          "oss": {
+            "historyDbPath": "/Users/ka/.openclaw/memory/mem0-history.db",
+            "embedder": {
+              "provider": "openai",
+              "config": {
+                "baseURL": "https://api.edgefn.net/v1",
+                "apiKey": "REDACTED",
+                "model": "BAAI/bge-m3",
+                "embeddingDims": 1024
+              }
+            },
+            "llm": {
+              "provider": "openai",
+              "config": {
+                "baseURL": "https://api.edgefn.net/v1",
+                "apiKey": "REDACTED",
+                "model": "GLM-5"
+              }
+            },
+            "vectorStore": {
+              "provider": "memory",
+              "config": {
+                "dbPath": "/Users/ka/.openclaw/memory/mem0-vectors.db",
+                "dimension": 1024
+              }
+            },
+            "historyStore": {
+              "provider": "sqlite",
+              "config": {
+                "historyDbPath": "/Users/ka/.openclaw/memory/mem0-history.db"
+              }
+            }
+          },
+          "searchThreshold": 0.5,
+          "topK": 5
+        }
+      },
+      "memory-lancedb": {
+        "enabled": false
+      }
+    },
+    "installs": {
+      "camofox-browser": {
+        "source": "npm",
+        "spec": "@askjo/camofox-browser",
+        "installPath": "/Users/ka/.openclaw/extensions/camofox-browser",
+        "version": "1.3.1",
+        "installedAt": "2026-03-07T07:40:58.182Z"
+      },
+      "openclaw-mem0": {
+        "source": "npm",
+        "spec": "@mem0/openclaw-mem0",
+        "installPath": "/Users/ka/.openclaw/extensions/openclaw-mem0",
+        "version": "0.3.0",
+        "resolvedName": "@mem0/openclaw-mem0",
+        "resolvedVersion": "0.3.0",
+        "resolvedSpec": "@mem0/openclaw-mem0@0.3.0",
+        "integrity": "sha512-DW42WTCJFyiJAxTned5kQfUxq3uFy9lBlVt++Cs+D14jr7GnNmFWxnMRw0nQzB/gw8fJGE/9L63oPa+67AJ+fw==",
+        "shasum": "52e7e2a5275bf4581688931d2543af807af7f5e4",
+        "resolvedAt": "2026-03-12T03:18:50.126Z",
+        "installedAt": "2026-03-12T03:19:56.540Z"
+      },
+      "lossless-claw": {
+        "source": "npm",
+        "spec": "@martian-engineering/lossless-claw",
+        "installPath": "/Users/ka/.openclaw/extensions/lossless-claw",
+        "version": "0.3.0",
+        "resolvedName": "@martian-engineering/lossless-claw",
+        "resolvedVersion": "0.3.0",
+        "resolvedSpec": "@martian-engineering/lossless-claw@0.3.0",
+        "integrity": "sha512-SsY0bp3SoSzEu+KB8fOBke46MFhTmslfWg6OvC4pShq34ig2+V+jkTFAHib8PTZ0MoethAddR+ZmRN9OASorAA==",
+        "shasum": "bc9725d6d59d9b1523128ab528f1258c4258fa3f",
+        "resolvedAt": "2026-03-15T10:15:46.349Z",
+        "installedAt": "2026-03-15T10:18:54.792Z"
+      }
+    }
+  }
+}

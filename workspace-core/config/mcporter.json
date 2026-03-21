@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "fluxa-ai-wallet-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@fluxa-pay/fluxa-wallet-mcp@latest"
+      ],
+      "env": {
+        "AGENT_EMAIL": "sukaihahaha@gmail.com",
+        "AGENT_NAME": "elno musk cli",
+        "CLIENT_INFO": "Codex on macOS"
+      }
+    },
+    "amap-maps": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@amap/amap-maps-mcp-server"
+      ],
+      "env": {
+        "AMAP_MAPS_API_KEY": "3c483e6efd55ac4ef2321c95edce4834"
+      }
+    }
+  },
+  "imports": []
+}

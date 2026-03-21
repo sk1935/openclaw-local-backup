@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.openclaw.guardian</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/ka/未命名文件夹 3/monitor_openclaw.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+	<dict>
+		<key>OPENCLAW_ENABLE_TYPING_TTL_RESTARTS</key>
+		<string>0</string>
+		<key>OPENCLAW_STUCK_SIGNAL_THRESHOLD</key>
+		<string>2</string>
+	</dict>
+  <key>StartInterval</key>
+  <integer>30</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>WorkingDirectory</key>
+  <string>/Users/ka</string>
+  <key>StandardOutPath</key>
+  <string>/Users/ka/.openclaw-local/logs/guardian.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/ka/.openclaw-local/logs/guardian.err.log</string>
+</dict>
+</plist>

@@ -1,0 +1,75 @@
+# X-Skills 用户配置
+
+首次使用时通过问答自动填写，后续自动读取。
+
+## 初始化状态
+
+```yaml
+initialized: true
+```
+
+## 账号定位
+
+```yaml
+account:
+  domains:
+    - AI/科技
+    - 创业/商业
+    - 写作/认知
+  target_audience: "中文用户"
+  persona_style: "第一性思考、犀利直给、拒绝AI官腔、强执行导向"
+  language: "zh-CN"
+```
+
+## 打分权重（可自定义）
+
+```yaml
+scoring:
+  trending: 4           # 热度/趋势权重（满分4）
+  controversy: 2        # 争议性权重（满分2）
+  value: 3              # 高价值权重（满分3）
+  relevance: 1          # 账号相关性权重（满分1）
+  threshold: 7          # 进入创作池的分数阈值
+```
+
+## 实验与默认行为（可选）
+
+用于控制 x-create 的默认创作行为（A/B、critic、重写等）：
+
+```yaml
+experiments:
+  ab_variants: true         # 默认生成 Variant A/B
+  critic_enabled: true      # 启用自检打分
+  critic_threshold: 7       # 低于阈值触发重写
+  auto_rewrite_once: true   # 最多自动重写一次
+```
+
+## 使用说明
+
+1. **首次使用**：运行任意x-skills时，会自动进行问答收集信息
+2. **修改配置**：直接编辑此文件中的yaml值
+3. **重置配置**：将 `initialized` 改为 `false`，下次使用时重新问答
+
+## 配置示例
+
+已初始化的用户配置示例：
+
+```yaml
+initialized: true
+
+account:
+  domains:
+    - AI/科技
+    - 创业
+    - 个人成长
+  target_audience: "中文用户"
+  persona_style: "专业严肃、犀利观点、偶尔小幽默"
+  language: "zh-CN"
+
+scoring:
+  trending: 4
+  controversy: 2
+  value: 3
+  relevance: 1
+  threshold: 7
+```

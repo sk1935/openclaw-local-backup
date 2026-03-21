@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.elnomusk.daily-review</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/Users/ka/.openclaw/workspace/scripts/daily_review.py</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/ka/.openclaw/workspace</string>
+
+  <key>StandardOutPath</key>
+  <string>/Users/ka/.openclaw/workspace/logs/cron-daily-review.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/ka/.openclaw/workspace/logs/cron-daily-review.log</string>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>23</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

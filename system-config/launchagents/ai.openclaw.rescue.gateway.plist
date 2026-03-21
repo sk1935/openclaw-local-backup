@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>ALL_PROXY</key>
+		<string>socks5://127.0.0.1:7897</string>
+		<key>HTTPS_PROXY</key>
+		<string>http://127.0.0.1:7897</string>
+		<key>HTTP_PROXY</key>
+		<string>http://127.0.0.1:7897</string>
+		<key>NO_PROXY</key>
+		<string>127.0.0.1,localhost,::1</string>
+		<key>PATH</key>
+		<string>/Users/ka/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>NODE_USE_ENV_PROXY</key>
+		<string>1</string>
+		<key>all_proxy</key>
+		<string>socks5://127.0.0.1:7897</string>
+		<key>http_proxy</key>
+		<string>http://127.0.0.1:7897</string>
+		<key>https_proxy</key>
+		<string>http://127.0.0.1:7897</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>ai.openclaw.rescue.gateway</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/Users/ka/.openclaw-local/bin/start-openclaw-rescue.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/ka/Library/Logs/OpenClaw/launchd-rescue-gateway.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/ka/Library/Logs/OpenClaw/launchd-rescue-gateway.out.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/ka</string>
+</dict>
+</plist>

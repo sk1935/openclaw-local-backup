@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>OPENCLAW_TYPING_WATCHDOG_MODE</key>
+		<string>log</string>
+	</dict>
+	<key>Label</key>
+	<string>ai.openclaw.typing-watchdog</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/env</string>
+		<string>python3</string>
+		<string>/Users/ka/.openclaw-local/bin/openclaw-typing-watchdog.py</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/ka/Library/Logs/OpenClaw/typing-watchdog.launchd.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/ka/Library/Logs/OpenClaw/typing-watchdog.launchd.out.log</string>
+	<key>StartInterval</key>
+	<integer>30</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/ka</string>
+</dict>
+</plist>

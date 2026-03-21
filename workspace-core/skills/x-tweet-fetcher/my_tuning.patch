@@ -1,0 +1,105 @@
+diff --git a/scripts/fetch_tweet.py b/scripts/fetch_tweet.py
+index 9bcbf68..5a04d29 100755
+--- a/scripts/fetch_tweet.py
++++ b/scripts/fetch_tweet.py
+@@ -30,6 +30,7 @@ import time
+ import urllib.request
+ import urllib.error
+ import urllib.parse
++import gzip
+ from pathlib import Path
+ from typing import Optional, Dict, List, Any
+ 
+@@ -199,11 +200,25 @@ def t(key: str, **kwargs) -> str:
+ # Camofox helpers
+ # ---------------------------------------------------------------------------
+ 
++def _safe_read_decode(resp):
++    """Read response and handle gzip encoding if present."""
++    data = resp.read()
++    if resp.info().get("Content-Encoding") == "gzip":
++        try:
++            data = gzip.decompress(data)
++        except Exception:
++            pass
++    return data.decode("utf-8", errors="replace")
++
++
+ def check_camofox(port: int = 9377) -> bool:
+     """Return True if Camofox is reachable."""
+     try:
++        # Disable proxies for local check
++        proxy_handler = urllib.request.ProxyHandler({})
++        opener = urllib.request.build_opener(proxy_handler)
+         req = urllib.request.Request(f"http://localhost:{port}/tabs", method="GET")
+-        with urllib.request.urlopen(req, timeout=3) as resp:
++        with opener.open(req, timeout=3) as resp:
+             resp.read()
+         return True
+     except Exception:
+@@ -218,14 +233,17 @@ def camofox_open_tab(url: str, session_key: str, port: int = 9377) -> Optional[s
+             "sessionKey": session_key,
+             "url": url,
+         }).encode()
++        # Disable proxies for local call
++        proxy_handler = urllib.request.ProxyHandler({})
++        opener = urllib.request.build_opener(proxy_handler)
+         req = urllib.request.Request(
+             f"http://localhost:{port}/tabs",
+             data=payload,
+             headers={"Content-Type": "application/json"},
+             method="POST",
+         )
+-        with urllib.request.urlopen(req, timeout=10) as resp:
+-            data = json.loads(resp.read().decode())
++        with opener.open(req, timeout=10) as resp:
++            data = json.loads(_safe_read_decode(resp))
+         return data.get("tabId")
+     except Exception as e:
+         print(t("camofox_tab_error", err=e), file=sys.stderr)
+@@ -236,8 +254,12 @@ def camofox_snapshot(tab_id: str, port: int = 9377) -> Optional[str]:
+     """Get Nitter page snapshot text from Camofox tab."""
+     try:
+         url = f"http://localhost:{port}/tabs/{tab_id}/snapshot?userId=x-tweet-fetcher"
+-        with urllib.request.urlopen(url, timeout=15) as resp:
+-            data = json.loads(resp.read().decode())
++        # Disable proxies for local call
++        proxy_handler = urllib.request.ProxyHandler({})
++        opener = urllib.request.build_opener(proxy_handler)
++        req = urllib.request.Request(url, method="GET")
++        with opener.open(req, timeout=15) as resp:
++            data = json.loads(_safe_read_decode(resp))
+         return data.get("snapshot", "")
+     except Exception as e:
+         print(t("camofox_snapshot_error", err=e), file=sys.stderr)
+@@ -246,11 +268,14 @@ def camofox_snapshot(tab_id: str, port: int = 9377) -> Optional[str]:
+ 
+ def camofox_close_tab(tab_id: str, port: int = 9377):
+     try:
++        # Disable proxies for local call
++        proxy_handler = urllib.request.ProxyHandler({})
++        opener = urllib.request.build_opener(proxy_handler)
+         req = urllib.request.Request(
+             f"http://localhost:{port}/tabs/{tab_id}",
+             method="DELETE",
+         )
+-        urllib.request.urlopen(req, timeout=5)
++        opener.open(req, timeout=5)
+     except Exception:
+         pass
+ 
+@@ -348,9 +373,12 @@ def fetch_tweet(url: str, timeout: int = 30) -> Dict[str, Any]:
+     max_attempts = 2
+     for attempt in range(max_attempts):
+         try:
+-            req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
++            req = urllib.request.Request(api_url, headers={
++                "User-Agent": "Mozilla/5.0",
++                "Accept-Encoding": "gzip"
++            })
+             with urllib.request.urlopen(req, timeout=timeout) as resp:
+-                data = json.loads(resp.read().decode())
++                data = json.loads(_safe_read_decode(resp))
+ 
+             if data.get("code") != 200:
+                 result["error"] = f"FxTwitter returned code {data.get('code')}: {data.get('message', 'Unknown')}"
